@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Saskia Schlighting</title>
+
+  <style>
+    /* ================= RESET ================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: #0b0b0f;
+      color: #fff;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ================= LAYOUT ================= */
+    .app {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      padding: 56px 64px;
+      background:
+        radial-gradient(120% 120% at 10% 10%, #1f3cff55, transparent 60%),
+        radial-gradient(120% 120% at 90% 80%, #00c2ff33, transparent 55%),
+        #0b0b0f;
+      overflow-y: auto;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 96px;
+    }
+
+    .logo {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+    }
+
+    .desktop-nav a {
+      margin-left: 32px;
+      font-size: 14px;
+      opacity: 0.7;
+      transition: opacity .3s;
+    }
+
+    .desktop-nav a:hover { opacity: 1; }
+
+    /* ================= BURGER ================= */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .burger span {
+      width: 26px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* ================= MOBILE MENU ================= */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: #0b0b0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      transform: translateY(-100%);
+      transition: transform .45s ease;
+      z-index: 15;
+    }
+
+    .mobile-menu.show { transform: translateY(0); }
+
+    .mobile-menu a {
+      font-size: 26px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 160px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span { color: #7aa2ff; }
+
+    .hero p {
+      max-width: 460px;
+      font-size: 16px;
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    .profile {
+      background: linear-gradient(180deg, #ffffff10, #ffffff05);
+      border: 1px solid #ffffff1a;
+      border-radius: 18px;
+      padding: 36px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      background: linear-gradient(135deg, #3b82f6, #22d3ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 600;
+    }
+
+    .profile h3 { margin-bottom: 8px; }
+    .profile span { opacity: 0.6; font-size: 14px; }
+
+    /* ================= SECTION ================= */
+    section { margin-bottom: 160px; }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff10, #ffffff05);
+      border: 1px solid #ffffff1a;
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform .35s, border-color .35s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #7aa2ff66;
+    }
+
+    .card h4 { margin-bottom: 14px; }
+    .card p { font-size: 14px; line-height: 1.6; opacity: 0.7; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      opacity: 0.55;
+      margin-bottom: 40px;
+    }
+
+    /* ================= ANIMATION ================= */
+    .fade {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all .8s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= MEDIA ================= */
+    @media (max-width: 1200px) {
+      .hero h1 { font-size: 48px; }
+    }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .burger { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .screen { padding: 32px 24px; }
+      .hero h1 { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="screen">
+      <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav class="desktop-nav">
+          <a href="#portfolio">Portfolio</a>
+          <a href="#works">Works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="burger" id="burger">
+          <span></span><span></span><span></span>
+        </div>
+      </header>
+
+      <div class="hero fade" id="portfolio">
+        <div>
+          <h1>Hello, I’m <span>Saskia Schlighting</span></h1>
+          <p>
+            Visual & digital designer focused on minimal layouts, modern motion
+            and interactive brand experiences.
+          </p>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">S</div>
+          <h3>Visual Designer</h3>
+          <span>Branding · UI · Motion</span>
+        </div>
+      </div>
+
+      <section id="works" class="fade">
+        <h2 class="section-title">Table of Content</h2>
+        <div class="grid">
+          <div class="card">
+            <h4>01 — Social Media</h4>
+            <p>Visual systems, content design and creative direction.</p>
+          </div>
+          <div class="card">
+            <h4>02 — Poster & Banner</h4>
+            <p>Digital posters, campaigns and promotional banners.</p>
+          </div>
+          <div class="card">
+            <h4>03 — Motion Graphic</h4>
+            <p>Motion identity and animated interface elements.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact">
+        <span>© 2026 Saskia Schlighting</span>
+        <span>Instagram · LinkedIn · Email</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Fade on scroll
+    const fades = document.querySelectorAll('.fade');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('show'));
+    }, { threshold: 0.2 });
+    fades.forEach(el => io.observe(el));
+
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('show'));
+    });
+  </script>
+</body>
+</html>
