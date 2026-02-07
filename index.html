@@ -1,340 +1,479 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portfolio — Saskia Schlighting</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Saskia Schlighting</title>
 
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-  background: #0b0b0f;
-  color: #fff;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-}
+      html {
+        scroll-behavior: smooth;
+      }
 
-a { color: inherit; text-decoration: none; }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+          sans-serif;
+        background: #0b0b0f;
+        color: #fff;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
 
-/* LAYOUT */
-.app { width: 100vw; height: 100vh; }
-.screen {
-  height: 100%;
-  padding: 56px 64px;
-  background:
-    radial-gradient(120% 120% at 10% 10%, #1f3cff55, transparent 60%),
-    radial-gradient(120% 120% at 90% 80%, #00c2ff33, transparent 55%),
-    #0b0b0f;
-  overflow-y: auto;
-  will-change: transform;
-}
+      a {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
 
-/* HEADER */
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 120px;
-}
+      .app {
+        width: 100vw;
+        height: 100vh;
+      }
 
-.logo {
-  font-size: 14px;
-  letter-spacing: .12em;
-  opacity: .7;
-}
+      .screen {
+        height: 100%;
+        padding: 56px 64px;
+        background:
+          radial-gradient(120% 120% at 10% 10%, #1f3cff55, transparent 60%),
+          radial-gradient(120% 120% at 90% 80%, #00c2ff33, transparent 55%),
+          #0b0b0f;
+        overflow-y: auto;
+      }
 
-.desktop-nav a {
-  margin-left: 32px;
-  font-size: 14px;
-  opacity: .7;
-  transition: opacity .3s;
-}
-.desktop-nav a:hover { opacity: 1; cursor:pointer; }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 120px;
+      }
 
-/* BURGER */
-.burger {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-}
-.burger span {
-  width: 26px;
-  height: 2px;
-  background: #fff;
-}
+      .logo {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        opacity: 0.7;
+      }
 
-/* MOBILE MENU */
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  background: #0b0b0f;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  transform: translateY(-100%);
-  transition: transform .45s ease;
-  z-index: 20;
-}
-.mobile-menu.show { transform: translateY(0); }
-.mobile-menu a { font-size: 26px; }
+      .desktop-nav a {
+        margin-left: 32px;
+        font-size: 14px;
+        opacity: 0.7;
+      }
 
-/* HERO */
-.hero {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 64px;
-  align-items: center;
-  margin-bottom: 180px;
-}
+      .desktop-nav a:hover {
+        opacity: 1;
+      }
 
-.hero h1 {
-  font-size: 56px;
-  line-height: 1.1;
-  margin-bottom: 28px;
-}
-.hero h1 span { color: #7aa2ff; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 64px;
+        align-items: center;
+        margin-bottom: 180px;
+      }
 
-.hero p {
-  max-width: 460px;
-  font-size: 16px;
-  line-height: 1.7;
-  opacity: .75;
-}
+      .hero h1 {
+        font-size: 56px;
+        line-height: 1.1;
+        margin-bottom: 28px;
+      }
 
-.profile {
-  background: linear-gradient(180deg,#ffffff10,#ffffff05);
-  border: 1px solid #ffffff1a;
-  border-radius: 18px;
-  padding: 36px;
-  text-align: center;
-  backdrop-filter: blur(12px);
-}
+      .hero h1 span {
+        color: #7aa2ff;
+      }
 
-.avatar {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  margin: 0 auto 22px;
-  background: linear-gradient(135deg,#3b82f6,#22d3ee);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  font-weight: 600;
-}
+      .hero p {
+        max-width: 460px;
+        font-size: 16px;
+        line-height: 1.7;
+        opacity: 0.75;
+      }
 
-/* SECTIONS */
-section { margin-bottom: 180px; }
-.section-title {
-  font-size: 34px;
-  margin-bottom: 48px;
-}
+      .profile {
+        background: linear-gradient(180deg, #ffffff10, #ffffff05);
+        border: 1px solid #ffffff1a;
+        border-radius: 18px;
+        padding: 36px;
+        text-align: center;
+        max-width: 600px;
+      }
 
-/* PROJECTS */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 28px;
-}
+      .avatar {
+        width: 130px;
+        height: 130px;
+        margin: 0 auto 22px;
+      }
 
-.project {
-  aspect-ratio: 1/1;
-  border-radius: 18px;
-  overflow: hidden;
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  cursor: pointer;
-  transition: transform .6s ease;
-}
-.project:hover { transform: translateY(-10px); }
+      section {
+        margin-bottom: 180px;
+      }
 
-.project::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.25);
-  opacity:0;
-  transition:.4s;
-}
-.project:hover::after { opacity:1; }
+      .section-title {
+        font-size: 34px;
+        margin-bottom: 48px;
+      }
 
-.project-info {
-  position:absolute;
-  bottom:0;
-  height:30%;
-  width:100%;
-  padding:18px 22px;
-  background:rgba(255,255,255,.65);
-  backdrop-filter: blur(1px);
-  color:#000;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
 
-/* CONTACT */
-.contact-box {
-  max-width:420px;
-  background: linear-gradient(180deg,#ffffff10,#ffffff05);
-  border:1px solid #ffffff1a;
-  border-radius:18px;
-  padding:32px;
-}
+      .project {
+        aspect-ratio: 1/1;
+        border-radius: 18px;
+        background-size: cover;
+        background-position: center;
+        cursor: pointer;
+        transition: transform 0.6s ease;
+        position: relative;
+        overflow: hidden;
+      }
 
-/* FOOTER */
-footer {
-  display:flex;
-  justify-content:space-between;
-  font-size:13px;
-  opacity:.55;
-  margin-bottom:40px;
-}
+      .project:hover {
+        transform: translateY(-10px);
+      }
 
-/* FADE */
-.fade {
-  opacity:0;
-  transform:translateY(32px);
-  transition:.9s ease;
-}
-.fade.show {
-  opacity:1;
-  transform:none;
-}
+      .project-blur {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 30%;
+        backdrop-filter: blur(2px);
+        background: rgba(0, 0, 0, 0.25);
+        padding: 20px;
+      }
 
-/* MEDIA */
-@media(max-width:960px){
-  .desktop-nav{display:none}
-  .burger{display:flex}
-  .hero{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-}
-</style>
-</head>
+      .project-page {
+        display: none;
+      }
 
-<body>
-<div class="app">
+      .project-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-<div class="mobile-menu" id="mobileMenu">
-  <a data-scroll="info">Info</a>
-  <a data-scroll="projects">Projects</a>
-  <a data-scroll="contact">Contact</a>
-</div>
+      .back-btn {
+        display: inline-block;
+        margin-bottom: 60px;
+        opacity: 0.7;
+      }
 
-<div class="screen" id="scrollContainer">
+      .back-btn:hover {
+        opacity: 1;
+      }
 
-<header>
-  <div class="logo">THE PORTFOLIO</div>
-  <nav class="desktop-nav">
-    <a data-scroll="info">Info</a>
-    <a data-scroll="projects">Projects</a>
-    <a data-scroll="contact">Contact</a>
-  </nav>
-  <div class="burger" id="burger"><span></span><span></span><span></span></div>
-</header>
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 120px;
+      }
 
-<div class="hero fade parallax" id="info" data-speed="0.25">
-  <div>
-    <h1>Hello, I’m <span>Saskia Schlighting</span></h1>
-    <p>Visual & digital designer focused on minimal layouts, modern motion and interactive brand experiences.</p>
-  </div>
-  <div class="profile">
-    <div class="avatar">S</div>
-    <h3>Visual Designer</h3>
-    <span>Branding · UI · Motion</span>
-  </div>
-</div>
+      .tile {
+        aspect-ratio: 1/1;
+        border-radius: 16px;
+        background: #1c1c22;
+      }
 
-<section id="projects" class="fade">
-  <h2 class="section-title">Projects</h2>
-  <div class="grid">
-    <div class="project" style="background-image:url('./src/assets/img/cover-01.png')">
-      <div class="project-info">
-        <h4>Portfolio.01</h4><span>Nature design</span>
+      .contact {
+        padding-top:250px;
+      }
+
+      .contact-box {
+        max-width: 420px;
+        background: linear-gradient(180deg, #ffffff10, #ffffff05);
+        border: 1px solid #ffffff1a;
+        border-radius: 18px;
+        padding: 32px;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        font-size: 13px;
+        opacity: 0.55;
+        margin-bottom: 100px;
+        transform: translateY(0);
+        transition: transform 1s ease;
+        border-top: 1px solid lightgrey;
+      }
+
+      [data-parallax] {
+        transform: translateY(0);
+        transition: transform 1s ease;
+      }
+
+      /* ---------- Мобильное меню и бургер ---------- */
+      .burger {
+        display: none;
+        width: 26px;
+        height: 18px;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .burger span {
+        height: 2px;
+        width: 100%;
+        background: #fff;
+        opacity: 0.8;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: #0b0b0f;
+        z-index: 1000;
+        display: none;
+        padding: 40px;
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 80px;
+      }
+
+      .close-btn {
+        font-size: 28px;
+        cursor: pointer;
+        opacity: 0.7;
+      }
+
+      .close-btn:hover {
+        opacity: 1;
+      }
+
+      .mobile-menu nav {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        font-size: 32px;
+      }
+
+      @media (max-width: 960px) {
+        .desktop-nav {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <div class="screen" id="screen">
+        <header>
+          <div class="logo">THE PORTFOLIO</div>
+          <nav class="desktop-nav">
+            <a onclick="scrollToBlock('info')">Info</a>
+            <a onclick="scrollToBlock('projects')">Projects</a>
+            <a onclick="scrollToBlock('contact')">Contact</a>
+          </nav>
+
+          <!-- БУРГЕР -->
+          <div class="burger" onclick="openMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </header>
+
+        <!-- Мобильное меню -->
+        <div class="mobile-menu" id="mobileMenu">
+          <div class="mobile-menu-header">
+            <div class="close-btn" onclick="closeMenu()">✕</div>
+          </div>
+          <nav>
+            <a onclick="goTo('info')">Info</a>
+            <a onclick="goTo('projects')">Projects</a>
+            <a onclick="goTo('contact')">Contact</a>
+          </nav>
+        </div>
+
+        <!-- HOME -->
+        <div id="home">
+          <div id="info" data-parallax>
+            <div class="hero">
+              <div>
+                <h1>Hello, I’m <span>Saskia Schlighting</span></h1>
+                <p>
+                  Visual & digital designer focused on minimal layouts, modern
+                  motion and interactive brand experiences.
+                </p>
+              </div>
+              <div class="profile">
+                <div
+                  class="project avatar"
+                  onclick="openProject('p1')"
+                  style="background-image:url('./src/assets/img/avatar/ava.jpg')"
+                ></div>
+                <h3>Visual Designer</h3>
+                <span>Branding · UI · Motion</span>
+              </div>
+            </div>
+          </div>
+
+          <section id="projects" data-parallax>
+            <h2 class="section-title">Projects</h2>
+            <div class="grid">
+              <div
+                class="project"
+                onclick="openProject('p1')"
+                style="background-image:url('./src/assets/img/cover-01.png')"
+              >
+                <div class="project-blur">Project 01</div>
+              </div>
+
+              <div
+                class="project"
+                onclick="openProject('p2')"
+                style="background-image:url('./src/assets/img/cover-02.png')"
+              >
+                <div class="project-blur">Project 02</div>
+              </div>
+
+              <div
+                class="project"
+                onclick="openProject('p3')"
+                style="background-image:url('./src/assets/img/cover-03.png')"
+              >
+                <div class="project-blur">Project 03</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- PROJECT 1 -->
+        <div id="p1" class="project-page">
+          <div class="project-container">
+            <a class="back-btn" onclick="showHome()">← Back</a>
+            <h2 class="section-title">Portfolio 01</h2>
+            <div class="gallery">
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div id="p2" class="project-page">
+          <div class="project-container">
+            <a class="back-btn" onclick="showHome()">← Back</a>
+            <h2 class="section-title">Portfolio 02</h2>
+            <div class="gallery">
+              <div class="tile" style="background-image:url('./src/assets/img/portfolio-02/img-01.png');background-size:cover"></div>
+              <div class="tile" style="background-image:url('./src/assets/img/portfolio-02/img-02.png');background-size:cover"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div id="p3" class="project-page">
+          <div class="project-container">
+            <a class="back-btn" onclick="showHome()">← Back</a>
+            <h2 class="section-title">Portfolio 03</h2>
+            <div class="gallery">
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+            </div>
+          </div>
+        </div>
+
+        <section id="contact" class="contact">
+          <h2 class="section-title">Contact</h2>
+          <div class="contact-box">
+            <h3>Saskia Schlighting</h3>
+            <p style="opacity:0.7;margin:12px 0">Visual & digital designer</p>
+            <p>Email: hello@saskia.design<br />Phone: +1 (555) 123-4567</p>
+          </div>
+        </section>
+
+        <footer>
+          <span>© 2026 Saskia Schlichting</span>
+          <span>Instagram · LinkedIn · Email</span>
+        </footer>
       </div>
     </div>
-    <div class="project" style="background-image:url('./src/assets/img/cover-02.png')">
-      <div class="project-info">
-        <h4>Portfolio.02</h4><span>Packaging design</span>
-      </div>
-    </div>
-    <div class="project" style="background-image:url('./src/assets/img/cover-03.png')">
-      <div class="project-info">
-        <h4>Portfolio.03</h4><span>Interior design</span>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="contact" class="fade">
-  <h2 class="section-title">Contact</h2>
-  <div class="contact-box">
-    <h3>Saskia Schlighting</h3>
-    <p style="opacity:.7;margin:12px 0">Visual & digital designer</p>
-    <p>Email: hello@saskia.design<br>Phone: +1 (555) 123-4567</p>
-  </div>
-</section>
+    <script>
+      function openProject(id) {
+        document.getElementById("home").style.display = "none";
+        document.querySelectorAll(".project-page").forEach(p => p.style.display = "none");
+        document.getElementById(id).style.display = "block";
+      }
 
-<footer>
-  <span>© 2026 Saskia Schlighting</span>
-  <span>Instagram · LinkedIn · Email</span>
-</footer>
+      function showHome() {
+        document.getElementById("home").style.display = "block";
+        document.querySelectorAll(".project-page").forEach(p => p.style.display = "none");
+        scrollToBlock("info");
+      }
 
-</div>
-</div>
+      function scrollToBlock(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
 
-<script>
-/* FADE */
-const fades = document.querySelectorAll('.fade');
-new IntersectionObserver(e=>{
-  e.forEach(x=>x.isIntersecting&&x.target.classList.add('show'))
-},{threshold:.2}).observe(fades[0]);
-fades.forEach(el=>new IntersectionObserver(e=>{
-  e.forEach(x=>x.isIntersecting&&x.target.classList.add('show'))
-},{threshold:.2}).observe(el));
+      const parallaxItems = document.querySelectorAll("[data-parallax]");
+      const screen = document.getElementById("screen");
 
-/* MOBILE MENU */
-burger.onclick=()=>mobileMenu.classList.toggle('show');
-mobileMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>mobileMenu.classList.remove('show'));
+      screen.addEventListener("scroll", () => {
+        const y = screen.scrollTop;
+        parallaxItems.forEach((el, i) => {
+          el.style.transform = `translateY(${y * 0.08 * (i + 1)}px)`;
+        });
+      });
 
-/* INERTIA SCROLL */
-const sc = document.getElementById('scrollContainer');
-let current=0,target=0;
-sc.addEventListener('wheel',e=>{
-  e.preventDefault();
-  target+=e.deltaY;
-  target=Math.max(0,Math.min(target,sc.scrollHeight-innerHeight));
-},{passive:false});
+      /* Мобильное меню */
+      function openMenu() {
+        document.getElementById("mobileMenu").classList.add("open");
+      }
 
-(function smooth(){
-  current+=(target-current)*0.08;
-  sc.scrollTop=current;
-  requestAnimationFrame(smooth);
-})();
+      function closeMenu() {
+        document.getElementById("mobileMenu").classList.remove("open");
+      }
 
-/* PARALLAX */
-sc.addEventListener('scroll',()=>{
-  document.querySelectorAll('.parallax').forEach(el=>{
-    el.style.transform=`translateY(${sc.scrollTop*el.dataset.speed}px)`
-  });
-});
-
-/* SMOOTH ANCHOR SCROLL WITH OFFSET */
-document.querySelectorAll('[data-scroll]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const id=link.dataset.scroll;
-    const el=document.getElementById(id);
-    let offset=0;
-    if(id==="info") offset=innerHeight*0.05;
-    target=el.offsetTop-offset;
-  });
-});
-</script>
-</body>
+      function goTo(id) {
+        closeMenu();
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
 </html>
+
+
