@@ -115,8 +115,18 @@
         margin-bottom: 180px;
       }
 
+      .title {
+        font-size: 34px;
+        margin-bottom: 48px;
+      }
+
       .section-title {
         font-size: 34px;
+        /* margin-bottom: 10px; */
+      }
+
+      .section-subtitle {
+        font-size: 21px;
         margin-bottom: 48px;
       }
 
@@ -145,10 +155,17 @@
         position: absolute;
         bottom: 0;
         width: 100%;
-        height: 30%;
+        height: 40%;
         backdrop-filter: blur(2px);
         background: rgba(0, 0, 0, 0.25);
         padding: 20px;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .project-blur span {
+        color: #fff;
+        font-weight: 400;
       }
 
       .project-page {
@@ -185,7 +202,7 @@
       }
 
       .contact {
-        padding-top:250px;
+        padding-top: 250px;
       }
 
       .contact-box {
@@ -338,7 +355,9 @@
                 <div
                   class="project avatar"
                   onclick="openProject('p1')"
-                  style="background-image:url('./src/assets/img/avatar/ava.jpg')"
+                  style="
+                    background-image: url(&quot;./src/assets/img/avatar/ava.jpg&quot;);
+                  "
                 ></div>
                 <h3>Visual Designer</h3>
                 <span>Branding · UI · Motion</span>
@@ -347,30 +366,49 @@
           </div>
 
           <section id="projects" data-parallax>
-            <h2 class="section-title">Projects</h2>
+            <h2 class="title">Projects</h2>
             <div class="grid">
               <div
                 class="project"
                 onclick="openProject('p1')"
-                style="background-image:url('./src/assets/img/cover-01.png')"
+                style="
+                  background-image: url(&quot;./src/assets/img/cover-01.png&quot;);
+                "
               >
-                <div class="project-blur">Project 01</div>
+                <div class="project-blur">
+                  <div class="project-heading">
+                    Project 01 <br />
+
+                    <span>Nature design</span>
+                  </div>
+                </div>
               </div>
 
               <div
                 class="project"
                 onclick="openProject('p2')"
-                style="background-image:url('./src/assets/img/cover-02.png')"
+                style="
+                  background-image: url(&quot;./src/assets/img/cover-02.png&quot;);
+                "
               >
-                <div class="project-blur">Project 02</div>
+                <div class="project-blur">
+                  Project 02 <br />
+
+                  <span>Packaging design</span>
+                </div>
               </div>
 
               <div
                 class="project"
                 onclick="openProject('p3')"
-                style="background-image:url('./src/assets/img/cover-03.png')"
+                style="
+                  background-image: url(&quot;./src/assets/img/cover-03.png&quot;);
+                "
               >
-                <div class="project-blur">Project 03</div>
+                <div class="project-blur">
+                  Project 03 <br />
+                  <span>Interior design</span>
+                </div>
               </div>
             </div>
           </section>
@@ -381,10 +419,71 @@
           <div class="project-container">
             <a class="back-btn" onclick="showHome()">← Back</a>
             <h2 class="section-title">Portfolio 01</h2>
+            <div class="section-subtitle">Nature design</div>
             <div class="gallery">
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-01.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-02.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-03.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-04.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-05.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-06.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-07.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-08.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-01/img-09.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
             </div>
           </div>
         </div>
@@ -394,11 +493,51 @@
           <div class="project-container">
             <a class="back-btn" onclick="showHome()">← Back</a>
             <h2 class="section-title">Portfolio 02</h2>
+            <div class="section-subtitle">Packaging design</div>
             <div class="gallery">
-              <div class="tile" style="background-image:url('./src/assets/img/portfolio-02/img-01.png');background-size:cover"></div>
-              <div class="tile" style="background-image:url('./src/assets/img/portfolio-02/img-02.png');background-size:cover"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-01.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-02.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-03.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-04.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-05.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+                            <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-02/img-01.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+
             </div>
           </div>
         </div>
@@ -407,20 +546,62 @@
         <div id="p3" class="project-page">
           <div class="project-container">
             <a class="back-btn" onclick="showHome()">← Back</a>
-            <h2 class="section-title">Portfolio 03</h2>
+            <h2 class="section-title">Portfolio.03</h2>
+            <div class="section-subtitle">Japanese minimalism</div>
             <div class="gallery">
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-01.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-02.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-03.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-04.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-05.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
+              <div
+                class="tile"
+                style="
+                  background-image: url(&quot;./src/assets/img/portfolio-03/img-06.png&quot;);
+                  background-size: cover;
+                "
+              ></div>
             </div>
           </div>
         </div>
 
         <section id="contact" class="contact">
-          <h2 class="section-title">Contact</h2>
+          <h2 class="title">Contact</h2>
           <div class="contact-box">
             <h3>Saskia Schlighting</h3>
-            <p style="opacity:0.7;margin:12px 0">Visual & digital designer</p>
+            <p style="opacity: 0.7; margin: 12px 0">
+              Visual & digital designer
+            </p>
             <p>Email: hello@saskia.design<br />Phone: +1 (555) 123-4567</p>
           </div>
         </section>
@@ -435,13 +616,17 @@
     <script>
       function openProject(id) {
         document.getElementById("home").style.display = "none";
-        document.querySelectorAll(".project-page").forEach(p => p.style.display = "none");
+        document
+          .querySelectorAll(".project-page")
+          .forEach((p) => (p.style.display = "none"));
         document.getElementById(id).style.display = "block";
       }
 
       function showHome() {
         document.getElementById("home").style.display = "block";
-        document.querySelectorAll(".project-page").forEach(p => p.style.display = "none");
+        document
+          .querySelectorAll(".project-page")
+          .forEach((p) => (p.style.display = "none"));
         scrollToBlock("info");
       }
 
@@ -475,5 +660,3 @@
     </script>
   </body>
 </html>
-
-
